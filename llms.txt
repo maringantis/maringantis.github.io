@@ -1,0 +1,32 @@
+# Srinivasa Chary Maringanti
+
+> Mobile network performance and reliability engineer who applies AI/ML to find where carrier services break at national scale. 10+ years in telecom.
+
+## Work areas
+- Network and geospatial intelligence
+- Anomaly detection and reliability
+- Carrier-grade messaging (RCS, SMS, MMS)
+
+## Editorial and review
+- [Associate Editor, IEEE Networking Letters](https://www.comsoc.org/publications/journals/ieee-lnet/ieee-networking-letters-editorial-board)
+- [Technical Program Committee, IEEE RIVF 2026](https://rivf2026.org/committee.html)
+
+## Media coverage
+- [RCR Wireless News: Using AI to detect network instability could start with a text](https://rcrwireless.com/20261015/test-and-measurement/network-instability)
+- [SpaceNews: Upgrading cellular networks with space support](https://spacenews.com/upgrading-cellular-networks-with-space-support/)
+- [Inside Telecom interview: Telecom AI Is Getting Smarter. That Doesn't Mean It's Ready to Run the Network](https://insidetelecom.com/ai-in-telecom-networks-need-guardrails/)
+
+## Papers on IEEE Xplore
+- [Constraint-Based Conflict Arbitration for Autonomous Self-Organizing Network Functions in Artificial Intelligence Radio Access Networks](https://ieeexplore.ieee.org/document/11826762)
+- [Resilience-Energy Trade-Offs in Carrier Messaging Fallback Paths](https://ieeexplore.ieee.org/document/11846499)
+
+## Open source
+- [uber/h3: added edgeToVertexes to the public API, released in v4.6.0](https://github.com/uber/h3/pull/1272)
+- [uber/h3: fixed a compiler warning in vertex handling, released in v4.6.0](https://github.com/uber/h3/pull/1273)
+- [free5GC AMF: fixed a crash on concurrent device deregistration](https://github.com/free5gc/amf/pull/249)
+- [free5GC UPF: added validation of rule references](https://github.com/free5gc/go-upf/pull/108)
+
+## More
+- [Full portfolio](https://maringantis.github.io/)
+- [Google Scholar](https://scholar.google.com/citations?user=mBrz5S0AAAAJ&hl=en)
+- [ORCID](https://orcid.org/0009-0007-0990-6254)
