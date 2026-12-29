@@ -149,8 +149,9 @@ x.fillStyle='#111a29';x.fillRect(0,0,W,H);
 var fx=small?W*.52:W*.64,fy=H*.47,ux=fx-(small?58:92),uy=fy+34,real=false;
 if(loc){var n=Math.pow(2,Z),wx=(loc.lon+180)/360*n,la=loc.lat*Math.PI/180,wy=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
 for(var tx=Math.floor(wx-ux/256);tx<=Math.floor(wx+(W-ux)/256);tx++)for(var ty=Math.floor(wy-uy/256);ty<=Math.floor(wy+(H-uy)/256);ty++){var id=tx+'/'+ty,im=tiles[id];
-if(!im){im=tiles[id]=new Image();im.onload=draw;im.src='https://a.basemaps.cartocdn.com/dark_all/'+Z+'/'+((tx%n)+n)%n+'/'+ty+'@2x.png'}
+if(!im){im=tiles[id]=new Image();im.onload=draw;im.src='https://tile.openstreetmap.org/'+Z+'/'+((tx%n)+n)%n+'/'+ty+'.png'}
 if(im.complete&&im.naturalWidth){x.drawImage(im,ux+(tx-wx)*256,uy+(ty-wy)*256,256,256);real=true}}}
+if(real){var dk=function(m,col){x.globalCompositeOperation=m;x.fillStyle=col;x.fillRect(0,0,W,H)};dk('saturation','#000');dk('difference','#fff');dk('multiply','#7d93bd');dk('screen','#0b1322');x.globalCompositeOperation='source-over'}
 if(!real){x.strokeStyle='#22304a';x.lineWidth=1;for(var i=-H;i<W;i+=58){x.beginPath();x.moveTo(i,0);x.lineTo(i+H*.45,H);x.stroke()}for(var j=18;j<H;j+=46){x.beginPath();x.moveTo(0,j);x.lineTo(W,j-30);x.stroke()}
 x.strokeStyle='#33476a';x.lineWidth=5;x.beginPath();x.moveTo(0,H*.78);x.bezierCurveTo(W*.3,H*.6,W*.55,H*.95,W,H*.3);x.stroke()}
 var r=small?24:30,dx=r*Math.sqrt(3),dy=r*1.5,avg=f.dataset.view==='avg',cells=[],R=small?3:5;
@@ -163,7 +164,7 @@ else{cells.forEach(function(h){var bad=h.d<r*1.3,warn=!bad&&h.d<r*2.2&&((h.row+h
 var bad=cells.filter(function(h){return h.d<r*2.2&&(h.d<r*1.3||((h.row+h.col)&1))}).sort(function(a,b){return a.d-b.d});bad.filter(function(h){return Math.hypot(h.x-ux,h.y-uy)>24}).forEach(function(h,i){var k=K[i%4];glyph(x,k[0],h.x,h.y,k[2])})}
 x.beginPath();x.arc(ux,uy,13,0,7);x.fillStyle='rgba(74,158,255,.3)';x.fill();x.beginPath();x.arc(ux,uy,6,0,7);x.fillStyle='#4a9eff';x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
 x.font='600 12px Arial,sans-serif';var lab=real?'You, roughly':'Sample user',tw=x.measureText(lab).width;x.fillStyle='rgba(10,18,32,.88)';x.fillRect(ux-tw/2-6,uy+15,tw+12,19);x.fillStyle='#fff';x.textAlign='center';x.fillText(lab,ux,uy+29);
-g.querySelector('.attr').textContent=real?'\u00a9 OpenStreetMap \u00a9 CARTO':'';
+g.querySelector('.attr').textContent=real?'\u00a9 OpenStreetMap contributors':'';
 g.querySelector('.where').textContent=real?'Streets near '+(loc.city||'you')+', estimated from your connection':'Sample map';}
 function get(u,lat,lon){return fetch(u).then(function(r){return r.json()}).then(function(j){var a=parseFloat(j[lat]),o=parseFloat(j[lon]);if(!isFinite(a)||!isFinite(o))throw 0;return{lat:a,lon:o,city:j.city}})}
 get('https://get.geojs.io/v1/ip/geo.json','latitude','longitude').catch(function(){return get('https://ipwho.is/','latitude','longitude')}).then(function(l){loc=l;draw()}).catch(function(){});
